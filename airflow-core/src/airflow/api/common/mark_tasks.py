@@ -234,7 +234,8 @@ def set_dag_run_state_to_success(
 
     tasks = dag.tasks
 
-    # Mark all task instances of the dag run to success - except for unfinished teardown as they need to complete work.
+    # Mark all task instances of the dag run to success - except for unfinished teardown
+    # as they need to complete work.
     teardown_tasks = [task for task in tasks if task.is_teardown]
     unfinished_teardown_task_ids = set(
         session.scalars(

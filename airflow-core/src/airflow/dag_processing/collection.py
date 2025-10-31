@@ -139,7 +139,7 @@ class _RunInfo(NamedTuple):
     @classmethod
     def calculate(cls, dags: dict[str, LazyDeserializedDAG], *, session: Session) -> Self:
         """
-        Query the the run counts from the db.
+        Query the run counts from the db.
 
         :param dags: dict of dags to query
         """
@@ -1003,14 +1003,11 @@ class AssetModelOperation(NamedTuple):
 
             # Create new triggers
             new_trigger_models = [
-                trigger
-                for trigger in [
-                    Trigger(
-                        classpath=triggers[trigger_hash]["classpath"], kwargs=triggers[trigger_hash]["kwargs"]
-                    )
-                    for trigger_hash in all_trigger_hashes
-                    if trigger_hash not in orm_triggers
-                ]
+                Trigger(
+                    classpath=triggers[trigger_hash]["classpath"], kwargs=triggers[trigger_hash]["kwargs"]
+                )
+                for trigger_hash in all_trigger_hashes
+                if trigger_hash not in orm_triggers
             ]
             session.add_all(new_trigger_models)
             session.flush()  # Flush to get the IDs assigned
